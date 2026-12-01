@@ -1,0 +1,11 @@
+{
+  "input_file": "data/va_2024_president_precincts.csv",
+  "rows_read": 2803,
+  "precinct_rows_read": 2669,
+  "precinct_rows_rejected": 0,
+  "duplicate_precincts_removed": 0,
+  "precincts_written": 2669,
+  "localities_written": 133,
+  "localities_not_matching_official": 0,
+  "elapsed_seconds": 0.017
+}

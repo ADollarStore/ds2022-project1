@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 470" font-family="Helvetica, Arial, sans-serif" font-size="13">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#333"/>
+    </marker>
+  </defs>
+  <rect width="1180" height="470" fill="#ffffff"/>
+
+  <!-- Host input -->
+  <rect x="20" y="150" width="170" height="130" rx="8" fill="#fff" stroke="#555"/>
+  <text x="105" y="178" text-anchor="middle" font-weight="bold">Sample input</text>
+  <text x="105" y="200" text-anchor="middle">data/</text>
+  <text x="105" y="218" text-anchor="middle">va_2024_president_</text>
+  <text x="105" y="234" text-anchor="middle">precincts.csv</text>
+  <text x="105" y="262" text-anchor="middle" fill="#666" font-size="11">VA Dept. of Elections</text>
+  <text x="105" y="305" text-anchor="middle" fill="#666" font-size="12">Repo (copied into image;</text>
+  <text x="105" y="321" text-anchor="middle" fill="#666" font-size="12">can be mounted :ro)</text>
+
+  <!-- Container boundary -->
+  <rect x="235" y="40" width="680" height="400" rx="12" fill="#f2f6fb" stroke="#4a6fa5" stroke-width="1.5" stroke-dasharray="8 5"/>
+  <text x="575" y="66" text-anchor="middle" font-weight="bold" font-size="15">Docker container: va-election-etl (python:3.13-slim + pandas)</text>
+  <text x="575" y="86" text-anchor="middle" fill="#555" font-size="12">python -m va_election_etl.pipeline  ·  pytest runs in the same image</text>
+
+  <!-- Extract -->
+  <rect x="265" y="130" width="170" height="170" rx="8" fill="#fff" stroke="#333"/>
+  <text x="350" y="155" text-anchor="middle" font-weight="bold" font-size="15">Extract</text>
+  <text x="350" y="175" text-anchor="middle" fill="#555" font-size="11">extract.py</text>
+  <text x="280" y="200" font-size="12">• Skip 2 header rows</text>
+  <text x="280" y="218" font-size="12">• Name columns from</text>
+  <text x="290" y="234" font-size="12">candidate headers</text>
+  <text x="280" y="252" font-size="12">• Keep values as text</text>
+  <text x="280" y="270" font-size="12">• Clear error if missing</text>
+
+  <!-- Transform -->
+  <rect x="480" y="105" width="225" height="300" rx="8" fill="#fff" stroke="#333"/>
+  <text x="592" y="130" text-anchor="middle" font-weight="bold" font-size="15">Transform</text>
+  <text x="592" y="150" text-anchor="middle" fill="#555" font-size="11">transform.py</text>
+  <text x="495" y="176" font-size="12">1. Assign each precinct its</text>
+  <text x="510" y="192" font-size="12">locality (fill down)</text>
+  <text x="495" y="214" font-size="12">2. Cast votes to int; reject</text>
+  <text x="510" y="230" font-size="12">missing / non-numeric /</text>
+  <text x="510" y="246" font-size="12">negative / bad totals</text>
+  <text x="495" y="268" font-size="12">3. Drop duplicate precincts</text>
+  <text x="495" y="290" font-size="12">4. Add type, Harris %,</text>
+  <text x="510" y="306" font-size="12">Trump %, margin, winner</text>
+  <text x="495" y="328" font-size="12">5. Sum by locality</text>
+  <text x="495" y="350" font-size="12">6. Reconcile with official</text>
+  <text x="510" y="366" font-size="12">locality totals</text>
+  <text x="495" y="388" font-size="12">+ run metrics</text>
+
+  <!-- Load -->
+  <rect x="750" y="130" width="140" height="170" rx="8" fill="#fff" stroke="#333"/>
+  <text x="820" y="155" text-anchor="middle" font-weight="bold" font-size="15">Load</text>
+  <text x="820" y="175" text-anchor="middle" fill="#555" font-size="11">load.py</text>
+  <text x="762" y="200" font-size="12">• Create output</text>
+  <text x="772" y="216" font-size="12">folder</text>
+  <text x="762" y="236" font-size="12">• Write 3 CSVs</text>
+  <text x="762" y="256" font-size="12">• Write metrics</text>
+  <text x="772" y="272" font-size="12">JSON</text>
+
+  <!-- Host output -->
+  <rect x="960" y="130" width="200" height="190" rx="8" fill="#fff" stroke="#555"/>
+  <text x="1060" y="156" text-anchor="middle" font-weight="bold">Saved output</text>
+  <text x="1060" y="176" text-anchor="middle">output/</text>
+  <text x="975" y="202" font-size="12">precinct_results.csv</text>
+  <text x="975" y="222" font-size="12">locality_summary.csv</text>
+  <text x="975" y="242" font-size="12">rejected_rows.csv</text>
+  <text x="975" y="262" font-size="12">run_metrics.json</text>
+  <text x="1060" y="300" text-anchor="middle" fill="#666" font-size="11">persists after container exits</text>
+  <text x="1060" y="345" text-anchor="middle" fill="#666" font-size="12">Host directory, bind-mounted</text>
+  <text x="1060" y="361" text-anchor="middle" fill="#666" font-size="12">-v $(pwd)/output:/app/output</text>
+
+  <!-- Arrows -->
+  <line x1="190" y1="215" x2="262" y2="215" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="226" y="207" text-anchor="middle" font-size="11">raw CSV</text>
+
+  <line x1="435" y1="215" x2="477" y2="215" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="457" y="193" text-anchor="middle" font-size="11">DataFrame</text>
+  <text x="457" y="206" text-anchor="middle" font-size="11">(text)</text>
+
+  <line x1="705" y1="215" x2="747" y2="215" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="727" y="180" text-anchor="middle" font-size="11">precincts,</text>
+  <text x="727" y="193" text-anchor="middle" font-size="11">summary,</text>
+  <text x="727" y="206" text-anchor="middle" font-size="11">rejects</text>
+
+  <line x1="890" y1="215" x2="957" y2="215" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="924" y="207" text-anchor="middle" font-size="11">CSV + JSON</text>
+</svg>
